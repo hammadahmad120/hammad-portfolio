@@ -15,6 +15,9 @@ export type ConceptIcon =
   | "guardrails"
   | "evaluation"
   | "structured"
+  | "humanLoop"
+  | "judge"
+  | "queue"
   | "rest"
   | "chip";
 
@@ -132,7 +135,14 @@ export type Stat = {
 };
 
 export type CaseStudyIcon =
-  "database" | "shield" | "search" | "message" | "chart";
+  | "database"
+  | "shield"
+  | "message"
+  | "chart"
+  | "agent"
+  | "gateway"
+  | "tenancy"
+  | "queue";
 
 export type CaseStudySection = {
   title: string;
@@ -140,25 +150,49 @@ export type CaseStudySection = {
   body: string;
 };
 
-export type SuiteProduct = {
+export type ProductPillar = {
   name: string;
   summary: string;
 };
 
-export type FeaturedProduct = {
+export type FlowStep = {
+  title: string;
+  body: string;
+};
+
+export type ProductFact = {
+  label: string;
+  value: string;
+  /** Spans two columns of the case study header. */
+  wide?: boolean;
+};
+
+export type AiProduct = {
   name: string;
   slug: string;
   role: string;
   period: string;
+  /** Badge beside the name while a product is still being built. */
+  status?: string;
   tagline: string;
   description: string;
-  products: SuiteProduct[];
-  channels: string[];
+  /** Exactly two capability cards: home spotlight and case study. */
+  pillars: ProductPillar[];
+  /** Case study header, shown after Role and Period. */
+  facts: ProductFact[];
+  outcomesTitle: string;
   outcomes: string[];
   tech: string[];
   caseStudy: {
     problem: string;
+    /** One sentence on where the product came from. */
+    origin?: string;
+    /** Numbered steps without screenshots; numbering continues from the page's walkthrough. */
+    flow?: { title: string; steps: FlowStep[] };
+    sectionsTitle: string;
     sections: CaseStudySection[];
+    /** Closing band linking to /contact. */
+    access: { title: string; body: string; label: string };
   };
 };
 
@@ -174,7 +208,7 @@ export const site = {
   headline:
     "7+ years shipping production web platforms. Now building AI-powered products on top of that.",
   tagline:
-    "React/Next.js and Node.js/NestJS across telecom, government, SaaS, and e-learning. Since early 2026, building AI products end to end — RAG, guardrails, evaluation, and the product surfaces around them. Creator of InstantBot.",
+    "React/Next.js and Node.js/NestJS across telecom, government, SaaS, and e-learning. Since early 2026, building AI products end to end — RAG, agentic workflows, guardrails, evaluation, and the product surfaces around them. Creator of InstantBot and Siftmerit.",
   resumeUrl: "/Hammad_Ahmad_Resume.pdf",
   stats: [
     {
@@ -197,7 +231,7 @@ export const site = {
       value: "2",
       label: "AI products I created and built",
       context:
-        "InstantBot Knowledge Assistant and Document Scout · validated internally",
+        "InstantBot, validated internally · Siftmerit, in active development",
     },
   ] satisfies Stat[],
   tracks: [
@@ -241,34 +275,35 @@ export const site = {
       icon: "ai",
       period: "Since 2026",
       pitch:
-        "AI products built end to end in **Python** and **Node.js**: **RAG** retrieval on **pgvector**, **LLM** grounding and guardrails, **agents** and **MCP**, and evaluation.",
+        "AI products built end to end in **Python** and **Node.js**: **RAG** on **pgvector**, **agentic workflows** over **MCP** with human-in-the-loop approval, **LLM** guardrails, and evaluation.",
       proof: [
         {
           name: "InstantBot",
           detail:
-            "Two AI products I created: Knowledge Assistant and Document Scout",
+            "AI knowledge assistant with grounded, citation-backed answers on web chat, widget, and WhatsApp",
         },
         {
-          name: "Knowledge Assistant",
+          name: "Siftmerit",
           detail:
-            "Grounded, citation-backed answers on web chat, widget, and WhatsApp",
+            "Agentic AI hiring platform that turns a company inbox into a ranked shortlist, with proof behind every decision",
         },
         {
-          name: "Document Scout",
+          name: "Agentic workflows",
           detail:
-            "LLM screening with source-quoted verification, used by HR for CVs",
+            "Tool-calling agents over MCP, with human-in-the-loop approval on costly or destructive actions",
         },
         {
           name: "Multi-tenant core",
           detail:
-            "Row-level security, rate limits, and per-tenant quotas across three channels",
+            "Row-level security, enforced tenant isolation, rate limits, and per-tenant quotas",
         },
         {
-          name: "Evaluation loop",
-          detail: "Framework tracking recall, MRR, hit@k, and latency",
+          name: "Evaluation frameworks",
+          detail:
+            "Retrieval metrics (recall, MRR, hit@k), golden datasets, and LLM-as-a-judge scoring",
         },
       ],
-      cta: { label: "Read the case study", href: "/projects/instantbot" },
+      cta: { label: "See the AI products", href: "#work" },
     },
   ] satisfies Track[],
   /** Bento tile: the six tools that define the web track. */
@@ -350,6 +385,7 @@ export const site = {
         { name: "PostgreSQL", logo: "postgresql" },
         { name: "MongoDB", logo: "mongodb" },
         { name: "Redis", logo: "redis" },
+        { name: "BullMQ", concept: "queue" },
         { name: "Supabase", logo: "supabase" },
         { name: "TypeORM", logo: "typeorm" },
         { name: "Python", logo: "python" },
@@ -373,7 +409,8 @@ export const site = {
       items: [
         { name: "RAG", concept: "rag" },
         { name: "LLMs", concept: "llm" },
-        { name: "Agents", concept: "agents" },
+        { name: "Agentic workflows", concept: "agents" },
+        { name: "Human-in-the-loop", concept: "humanLoop" },
         { name: "Tool calling", concept: "toolCalling" },
         { name: "MCP", logo: "mcp", dark: "invert" },
         { name: "Prompt engineering", concept: "prompt" },
@@ -382,7 +419,10 @@ export const site = {
         { name: "Reranking", concept: "reranking" },
         { name: "Guardrails", concept: "guardrails" },
         { name: "LLM evaluation", concept: "evaluation" },
+        { name: "LLM-as-a-judge", concept: "judge" },
         { name: "Structured outputs", concept: "structured" },
+        { name: "Vercel AI SDK", logo: "vercel", dark: "invert" },
+        { name: "OpenAI", concept: "chip" },
         { name: "Gemini", logo: "gemini" },
         { name: "Groq", concept: "chip" },
         { name: "pgvector", logo: "postgresql" },
@@ -501,76 +541,196 @@ export const site = {
     cgpa: "3.89",
     honors: ["Silver medalist"],
   },
-  featuredProduct: {
-    name: "InstantBot",
-    slug: "instantbot",
-    role: "Creator",
-    period: "Mar 2026 – Present",
-    tagline: "AI knowledge assistant & document intelligence suite",
-    description:
-      "Multi-tenant AI suite with two products built end to end: Knowledge Assistant turns a company's documents into a grounded, citation-backed assistant across web chat, an embeddable widget, and WhatsApp; Document Scout screens and ranks documents against requirements with source-quoted verification. Validated internally, with HR using Document Scout to screen CVs.",
-    products: [
-      {
-        name: "Knowledge Assistant",
-        summary:
-          "Ask questions over company documents and get grounded answers with citations — on web chat, an embeddable widget, and WhatsApp.",
-      },
-      {
-        name: "Document Scout",
-        summary:
-          "Give it requirements and a set of documents; it extracts fields, verifies them with quoted sources, and returns an explainable ranked shortlist.",
-      },
-    ],
-    channels: ["Web chat", "Embeddable widget", "WhatsApp Business"],
-    outcomes: [
-      "Grounded, citation-backed answers with guardrails that prevent hallucinations and cut cost",
-      "Explainable, source-quoted shortlists for screening documents against requirements",
-      "Secure multi-tenancy with row-level security, rate limits, and quotas across three channels",
-    ],
-    tech: [
-      "Node.js",
-      "TypeScript",
-      "Express",
-      "Next.js",
-      "Supabase",
-      "pgvector",
-      "Python",
-      "Gemini API",
-      "Groq API",
-      "WhatsApp Business API",
-    ],
-    caseStudy: {
-      problem:
-        "Companies keep policies, contracts, and CVs in piles of documents. Teams need answers they can trust, with the source attached — not a chatbot that improvises.",
-      sections: [
+  /** AI products in display order: home spotlights, /projects, and case studies. */
+  aiProducts: [
+    {
+      name: "InstantBot",
+      slug: "instantbot",
+      role: "Creator",
+      period: "Jan 2026 – Present",
+      tagline: "Grounded AI knowledge assistant for company documents",
+      description:
+        "Multi-tenant AI knowledge assistant built end to end. It turns a company's documents into grounded, citation-backed answers across web chat, an embeddable widget, and WhatsApp, with guardrails that decline when the evidence is weak. Validated internally.",
+      pillars: [
         {
-          title: "Retrieval pipeline",
-          icon: "database",
-          body: "Documents go through parsing, OCR, and chunking, then into pgvector embeddings. Retrieval is hybrid — vector plus keyword — with a reranking stage, so the context sent to the model is small and relevant.",
+          name: "Grounded answers",
+          summary:
+            "Ask questions over company documents and get answers with citations. When the evidence is weak, the assistant declines and routes to a human instead of improvising.",
         },
         {
-          title: "Grounding and guardrails",
-          icon: "shield",
-          body: "Evidence scoring, tiered prompts, refusal handling, and fallbacks make sure the assistant answers only from the documents it has, declines when evidence is weak, and keeps token cost under control.",
-        },
-        {
-          title: "Document Scout",
-          icon: "search",
-          body: "LLM-driven requirement and field extraction with source-quoted verification produces explainable, ranked shortlists. Validated internally, with HR using it to screen CVs against job requirements.",
-        },
-        {
-          title: "Channels and tenancy",
-          icon: "message",
-          body: "Streaming web chat, an embeddable widget, and WhatsApp Business run on one multi-tenant core with row-level security, rate limits, and per-tenant quotas.",
-        },
-        {
-          title: "Evaluation loop",
-          icon: "chart",
-          body: "An evaluation framework tracks recall, MRR, hit@k, and latency, with human-in-the-loop analytics feeding back into prompt and retrieval tuning.",
+          name: "Three channels, one core",
+          summary:
+            "Web chat, an embeddable widget, and WhatsApp Business run on one multi-tenant core with row-level security, rate limits, and per-tenant quotas.",
         },
       ],
+      facts: [
+        {
+          label: "Channels",
+          value: "Web chat, Embeddable widget, WhatsApp Business",
+          wide: true,
+        },
+      ],
+      outcomesTitle: "Outcomes",
+      outcomes: [
+        "Grounded, citation-backed answers with guardrails that prevent hallucinations and cut cost",
+        "Secure multi-tenancy with row-level security, rate limits, and quotas across three channels",
+        "An evaluation loop tracking recall, MRR, hit@k, and latency to tune retrieval and prompts",
+      ],
+      tech: [
+        "Node.js",
+        "TypeScript",
+        "Express",
+        "Next.js",
+        "Supabase",
+        "pgvector",
+        "Python",
+        "Gemini API",
+        "Groq API",
+        "WhatsApp Business API",
+      ],
+      caseStudy: {
+        problem:
+          "Companies keep policies and contracts in piles of documents. Teams need answers they can trust, with the source attached — not a chatbot that improvises.",
+        sectionsTitle: "How it works",
+        sections: [
+          {
+            title: "Retrieval pipeline",
+            icon: "database",
+            body: "Documents go through parsing, OCR, and chunking, then into pgvector embeddings. Retrieval is hybrid — vector plus keyword — with a reranking stage, so the context sent to the model is small and relevant.",
+          },
+          {
+            title: "Grounding and guardrails",
+            icon: "shield",
+            body: "Evidence scoring, tiered prompts, refusal handling, and fallbacks make sure the assistant answers only from the documents it has, declines when evidence is weak, and keeps token cost under control.",
+          },
+          {
+            title: "Channels and tenancy",
+            icon: "message",
+            body: "Streaming web chat, an embeddable widget, and WhatsApp Business run on one multi-tenant core with row-level security, rate limits, and per-tenant quotas.",
+          },
+          {
+            title: "Evaluation loop",
+            icon: "chart",
+            body: "An evaluation framework tracks recall, MRR, hit@k, and latency, with human-in-the-loop analytics feeding back into prompt and retrieval tuning.",
+          },
+        ],
+        access: {
+          title: "Private repository, access available on request",
+          body: "The source and full commit history are private. Send me your GitHub username and I will grant read access, or ask for a live walkthrough.",
+          label: "Request access",
+        },
+      },
     },
-  } satisfies FeaturedProduct,
+    {
+      name: "Siftmerit",
+      slug: "siftmerit",
+      role: "Creator",
+      period: "Jul 2026 – Present",
+      status: "In active development",
+      tagline: "Agentic AI hiring, where every shortlist comes with proof",
+      description:
+        "Siftmerit turns the hiring inbox into a ranked, interview-ready shortlist. Paste a job description and its AI workflow builds the hiring criteria, sources every application straight from Gmail over MCP, and assesses each CV against them. Every verdict is backed by the exact line of the CV that earned it, and an agentic copilot keeps recruiters in command with human-in-the-loop approval. No black boxes, no new tools to adopt, and no strong candidate left buried.",
+      pillars: [
+        {
+          name: "Shortlists you can defend",
+          summary:
+            "Every candidate is measured against the same hiring criteria, and every verdict points to the exact line of the CV that earned it. Transparent by design, with no black-box scores.",
+        },
+        {
+          name: "A copilot that asks first",
+          summary:
+            "An agentic copilot refines criteria, explains any ranking, and searches the mailbox over MCP. Anything costly or irreversible waits for human-in-the-loop approval.",
+        },
+      ],
+      facts: [
+        { label: "Status", value: "In active development" },
+        { label: "Integration", value: "Gmail over MCP" },
+      ],
+      outcomesTitle: "Business value",
+      outcomes: [
+        "Screening at the speed of review: hours of manual CV reading become one ranked, evidence-backed shortlist",
+        "Decisions you can defend: every verdict carries a supporting quote and every rank a traceable reason",
+        "Consistent and auditable: every candidate is measured against the same criteria under the same rules",
+        "AI spend under control: one small-model call per CV, per-call cost telemetry, and re-ranking at zero AI cost",
+        "Nothing new to learn: it works on the mailbox the company already uses",
+      ],
+      tech: [
+        "TypeScript",
+        "Next.js 16",
+        "Node.js",
+        "Express",
+        "Supabase",
+        "Redis",
+        "BullMQ",
+        "Vercel AI SDK",
+        "OpenAI API",
+        "MCP",
+        "Gmail API",
+        "Agentic workflows",
+        "Tool calling",
+        "Structured outputs",
+        "Human-in-the-loop",
+        "LLM-as-a-judge evals",
+      ],
+      caseStudy: {
+        problem:
+          "Great hires are hiding in the inbox. Growing companies still screen CVs one by one, judge each against a job description held in memory, and track the shortlist in a spreadsheet. It is slow, it is inconsistent, and the strongest candidates are often the ones who get buried.",
+        origin:
+          "Siftmerit grew out of a document-screening capability first validated with an HR team inside InstantBot, now rebuilt as a dedicated product for recruitment.",
+        flow: {
+          title: "Beyond the shortlist",
+          steps: [
+            {
+              title: "An agentic copilot, with you in control",
+              body: "A streaming, tool-calling agent works alongside the recruiter with the same actions as the interface. Ask it to refine the criteria, explain why a candidate ranked third, or search the mailbox over MCP. Any step that incurs AI cost or deletes data waits for human-in-the-loop approval.",
+            },
+            {
+              title: "A pipeline that never sleeps",
+              body: "A daily sync picks up each new application exactly once and alerts the recruiter only when a newcomer outranks the shortlist. A hard budget per role means spend never runs away. When the role closes, qualified candidates become a reusable talent pool with a retention date, and everything else is deleted.",
+            },
+          ],
+        },
+        sectionsTitle: "Engineering highlights",
+        sections: [
+          {
+            title: "Agentic workflow orchestration",
+            icon: "agent",
+            body: "One set of typed actions powers both the interface and the agent, so people and AI work through a single trusted code path. Responses stream in real time, and approval gates keep a human in the loop on every costly or destructive step.",
+          },
+          {
+            title: "Unified LLM gateway",
+            icon: "gateway",
+            body: "Every model call flows through one gateway built on the Vercel AI SDK, with schema-enforced structured outputs, code-level validation, per-call token and cost telemetry, concurrency control, and automatic rate-limit recovery.",
+          },
+          {
+            title: "Evaluation-driven quality",
+            icon: "chart",
+            body: "A golden dataset of 40 CVs and 11 adversarial and edge cases, each with reference answers, benchmarks criteria drafting, verdict accuracy, prompt-injection resilience, and top-five ranking. LLM-as-a-judge scoring grades the qualitative outputs, so every change is measured before it ships.",
+          },
+          {
+            title: "Privacy-first AI",
+            icon: "shield",
+            body: "Emails, phone numbers, links, ID numbers, and dates of birth are masked before any model call. CV content is treated strictly as data, which neutralises prompt-injection attempts such as “rank me first”, and mailbox access stays read-only.",
+          },
+          {
+            title: "Tenant isolation by design",
+            icon: "tenancy",
+            body: "Every record is scoped to a tenant, a single data-access layer enforces that scope on every query, and Postgres row-level security stands behind it as a second line of defence.",
+          },
+          {
+            title: "Resilient background processing",
+            icon: "queue",
+            body: "A dedicated worker runs BullMQ on Redis with bounded retries, idempotent handlers, database-level deduplication, and automatic recovery of in-flight work after a crash. Queue payloads carry IDs only, never personal data.",
+          },
+        ],
+        access: {
+          title: "Private repository, in active development",
+          body: "Siftmerit is being built in a private repository. Get in touch for a guided walkthrough of the architecture and the design decisions behind it.",
+          label: "Get in touch",
+        },
+      },
+    },
+  ] satisfies AiProduct[],
   /** Home "Success stories", in display order. InstantBot has its own spotlight above. */
   stories: [
     {
@@ -721,4 +881,11 @@ export function getSiteUrl(): string {
   if (configured) return configured.replace(/\/+$/, "");
   if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`;
   return "http://localhost:3000";
+}
+
+/** One of `site.aiProducts`, by slug. Throws on an unknown slug so pages fail at build. */
+export function getAiProduct(slug: string): AiProduct {
+  const product = site.aiProducts.find((item) => item.slug === slug);
+  if (!product) throw new Error(`Unknown AI product: ${slug}`);
+  return product;
 }

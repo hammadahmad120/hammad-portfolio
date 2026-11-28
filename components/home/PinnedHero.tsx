@@ -40,7 +40,10 @@ export function PinnedHero({ children }: { children: ReactNode }) {
 
   return (
     <motion.div
-      className="pin:sticky pin:top-16 pin:z-0"
+      // On xl, -mt-12 cancels <main>'s top padding so the hero box starts right under
+      // the navbar; otherwise its centred content sits 3rem low. Narrower pinned
+      // screens wrap the copy onto more lines and need that padding as headroom.
+      className="pin:sticky pin:top-16 pin:z-0 pin:xl:-mt-12"
       style={animate ? { filter, opacity, scale } : undefined}
     >
       {children}

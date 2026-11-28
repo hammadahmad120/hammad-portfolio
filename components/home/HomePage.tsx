@@ -1,5 +1,6 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, GraduationCap, Mail, Sparkles } from "lucide-react";
+import { Check, GraduationCap, Mail } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/lib/site";
@@ -8,12 +9,18 @@ import { AboutBento } from "./AboutBento";
 import { Hero } from "./Hero";
 import { InstantBotPreview } from "./InstantBotPreview";
 import { PinnedHero } from "./PinnedHero";
+import { ProductSpotlight } from "./ProductSpotlight";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
+import { SiftmeritPreview } from "./SiftmeritPreview";
 import { StackMarquee } from "./StackMarquee";
 import { SuccessStories } from "./SuccessStories";
 
-const { featuredProduct } = site;
+/** Decorative mock per product, keyed by `AiProduct.slug`. */
+const previews: Record<string, ReactNode> = {
+  instantbot: <InstantBotPreview />,
+  siftmerit: <SiftmeritPreview />,
+};
 
 export function HomePage() {
   return (
@@ -29,55 +36,27 @@ export function HomePage() {
         <AboutBento />
       </div>
 
-      {/* Work: featured product + success stories share one anchor */}
+      {/* Work: AI products + success stories share one anchor */}
       <div id="work" className="scroll-mt-20 space-y-24 sm:space-y-32">
-        {/* Featured product */}
-        <Reveal as="section">
-          <div className="relative overflow-hidden rounded-2xl border border-accent-200/70 bg-gradient-to-br from-accent-50 via-white to-white p-6 sm:p-10 dark:border-accent-900/50 dark:from-accent-950/40 dark:via-zinc-950 dark:to-zinc-950">
-            <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
-              <div className="space-y-6">
-                <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-accent-700 dark:text-accent-400">
-                  <Sparkles className="h-4 w-4" aria-hidden="true" />
-                  Featured product · {featuredProduct.period}
-                </p>
-                <div className="space-y-2">
-                  <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
-                    {featuredProduct.name}
-                  </h2>
-                  <p className="text-lg font-medium text-zinc-700 dark:text-zinc-300">
-                    {featuredProduct.tagline}
-                  </p>
-                </div>
-                <p className="leading-relaxed text-zinc-600 dark:text-zinc-400">
-                  {featuredProduct.description}
-                </p>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {featuredProduct.products.map((product) => (
-                    <div
-                      key={product.name}
-                      className="rounded-xl border border-accent-200/70 bg-white/70 p-4 dark:border-accent-900/50 dark:bg-zinc-950/40"
-                    >
-                      <h3 className="font-display text-sm font-semibold text-zinc-900 dark:text-zinc-50">
-                        {product.name}
-                      </h3>
-                      <p className="mt-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
-                        {product.summary}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-                <Link
-                  href={`/projects/${featuredProduct.slug}`}
-                  className={cn(buttonVariants(), "gap-2")}
-                >
-                  Read the case study
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
-              <InstantBotPreview />
-            </div>
-          </div>
-        </Reveal>
+        {/* AI products */}
+        <section className="space-y-8">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Since 2026"
+              title="AI-powered products"
+              description="Two products I created and own end to end, from architecture and the AI pipeline to the product surfaces around them."
+            />
+          </Reveal>
+          {site.aiProducts.map((product, index) => (
+            <Reveal key={product.slug}>
+              <ProductSpotlight
+                product={product}
+                preview={previews[product.slug]}
+                flip={index % 2 === 1}
+              />
+            </Reveal>
+          ))}
+        </section>
 
         <SuccessStories />
       </div>

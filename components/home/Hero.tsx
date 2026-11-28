@@ -25,7 +25,7 @@ const delay = (step: number) => ({ animationDelay: `${step * 90}ms` });
  */
 export function Hero() {
   return (
-    <section className="relative isolate pt-6 sm:pt-12 pin:flex pin:h-[calc(100svh-4rem)] pin:flex-col pin:justify-center pin:pt-0">
+    <section className="relative isolate pt-6 sm:pt-12 pin:flex pin:h-[calc(100svh-4rem)] pin:flex-col pin:justify-center pin:pt-0 pin:xl:pb-10">
       {/* Background glow. Blobs stay inside the clip box so no hard edge shows. */}
       <div
         aria-hidden="true"
@@ -36,7 +36,7 @@ export function Hero() {
       </div>
 
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-end">
-        <div className="lg:pb-12">
+        <div className="lg:pb-6 xl:pb-12">
           <div className={enter} style={delay(0)}>
             <span className="inline-flex items-center gap-2 rounded-full border border-accent-200 bg-accent-50 px-3 py-1 text-xs font-medium text-accent-800 dark:border-accent-900 dark:bg-accent-950/50 dark:text-accent-300">
               <span className="relative flex h-2 w-2">

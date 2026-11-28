@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-11-28 — Siftmerit added, Document Scout removed
+
+- Second AI product, Siftmerit (agentic AI hiring platform, Jul 2026 – Present, in
+  active development): home spotlight with a coded shortlist mock
+  (`components/home/SiftmeritPreview.tsx`), case study at `/projects/siftmerit`, a
+  featured card on `/projects`, and a sitemap entry.
+- InstantBot is now a single product. Document Scout is gone from the spotlight, case
+  study, About bento, and stat tile; `public/instantbot/03-document-scout.png` deleted.
+- `site.featuredProduct` replaced by `site.aiProducts` (`AiProduct[]`, `getAiProduct()`).
+  The InstantBot page body moved into the shared `components/CaseStudy.tsx`; the home
+  spotlight markup moved into `components/home/ProductSpotlight.tsx`, under a new
+  "AI-powered products" heading.
+- Siftmerit screenshots added under `public/siftmerit/` (account header and URL bar
+  cropped out): a five-step walkthrough on the case study, with the two steps that have
+  no screen yet continuing the numbering under "Beyond the shortlist", and a shortlist
+  crop inside `SiftmeritPreview` in place of the coded mock.
+- About bento AI track, hero tagline, and the stack marquee updated for agentic
+  workflows, human-in-the-loop, LLM-as-a-judge, BullMQ, OpenAI, and the Vercel AI SDK.
+
 ## 2026-11-02 — In-page navigation with scroll spy
 
 - Navbar links are now Home, About, Work, Experience, Stack, Contact, all anchors on

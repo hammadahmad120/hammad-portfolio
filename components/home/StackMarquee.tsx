@@ -9,10 +9,13 @@ import {
   ChartLine,
   Cpu,
   DatabaseZap,
+  Layers,
   ListOrdered,
   MessageSquareText,
+  Scale,
   Search,
   ShieldCheck,
+  UserCheck,
   Wrench,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -36,6 +39,9 @@ const conceptIcons: Record<
   guardrails: ShieldCheck,
   evaluation: ChartLine,
   structured: Braces,
+  humanLoop: UserCheck,
+  judge: Scale,
+  queue: Layers,
   rest: ArrowLeftRight,
   chip: Cpu,
 };

@@ -31,7 +31,9 @@ lucide-react (icons) · class-variance-authority + tailwind-merge (`cn()` helper
   About bento, a content-width bordered panel, scrolls over it. Hero and bento share one
   pin container in `HomePage.tsx`, so the hero un-pins and leaves with the panel and
   later sections have nothing behind them. Shorter or narrower viewports get normal
-  flow. The same media query is duplicated in `PinnedHero.tsx`; keep them in sync.
+  flow. On `pin:xl:` the wrapper has `-mt-12` (cancels `<main>`'s top padding) and the hero
+  `pb-10`, so the copy sits slightly above centre under the navbar; pinned screens
+  narrower than `xl` keep that padding because the copy wraps taller there and needs it. The same media query is duplicated in `PinnedHero.tsx`; keep them in sync.
 - **Generated assets**: `app/opengraph-image.tsx`, `app/icon.tsx`, `app/apple-icon.tsx`
   are rendered with `next/og`; there is no static favicon.
 - **Résumé**: `public/Hammad_Ahmad_Resume.pdf`, linked via `site.resumeUrl`. Replace the
@@ -45,7 +47,10 @@ app/
   (public)/layout.tsx   Navbar + <main> container (max-w-7xl, matches Navbar/Footer)
   (public)/page.tsx     Home (renders components/home/HomePage.tsx)
   (public)/projects/    Featured product card + project grid
-  (public)/projects/instantbot/  InstantBot case study (content: site.featuredProduct)
+  (public)/projects/instantbot/  InstantBot case study (screenshot walkthrough)
+  (public)/projects/siftmerit/   Siftmerit case study (screenshot walkthrough, then two
+                        steps without screens from caseStudy.flow)
+                        Both render components/CaseStudy.tsx from site.aiProducts
   (public)/contact/     Email link; ContactForm only when email is configured
   api/contact/route.ts  POST → sends email via Resend REST API (no SDK)
   sitemap.ts, robots.ts, not-found.tsx, opengraph-image.tsx, icon.tsx, apple-icon.tsx
@@ -53,17 +58,20 @@ components/
   home/                 HomePage (server), Hero, PinnedHero (sticky + scroll blur),
                         AboutBento (stats, two tracks, core stack, focus ring, how I
                         work), StackMarquee (looping logo rows), SuccessStories
-                        (alternating image + outcomes), InstantBotPreview (mock chat
-                        UI), Reveal (scroll-in wrapper), SectionHeading
+                        (alternating image + outcomes), ProductSpotlight (one AI
+                        product teaser), InstantBotPreview (mock chat UI),
+                        SiftmeritPreview (real shortlist screenshot in the same framed card), Reveal (scroll-in
+                        wrapper), SectionHeading
   ui/                   badge, button (cva + buttonVariants), card, input, label, textarea
-  ContactForm.tsx, Navbar.tsx (sticky, in-page links Home/About/Work/Experience/Stack/
+  CaseStudy.tsx (shared case study page + caseStudyMetadata), ContactForm.tsx, Navbar.tsx (sticky, in-page links Home/About/Work/Experience/Stack/
   Contact with scroll spy via useActiveSection.ts, theme toggle, mobile menu), Footer.tsx,
   ThemeToggle.tsx, ProjectCard.tsx, icons.tsx, providers.tsx
 lib/
   site.ts               ALL profile content: headline, availability, stats, tracks,
                         coreStack, focusRing, howIWork, stackRows, stories, experience,
-                        education, featuredProduct (InstantBot + case study copy),
-                        projects, social links, resumeUrl, getSiteUrl()
+                        education, aiProducts (InstantBot, Siftmerit + case study
+                        copy; getAiProduct(slug)), projects, social links, resumeUrl,
+                        getSiteUrl()
   schemas.ts            ContactSchema (Zod) — shared by form and API route
   contact.ts            isContactFormConfigured()
   motion.ts             Framer Motion variants: fadeUp, staggerContainer, sectionTransition
@@ -103,7 +111,7 @@ stale generated types; ask the user to restart dev rather than deleting `.next/`
 ## Positioning (important — settled after three iterations)
 
 Hammad has **7+ years of full-stack web experience** and, **since early 2026**, has
-been building **AI-powered products** (InstantBot). The portfolio must work for three
+been building **AI-powered products** (InstantBot, Siftmerit). The portfolio must work for three
 audiences at once: pure web roles, web + AI roles, and AI product roles.
 
 Rejected framings: "I build production AI applications" (reads as pure AI dev);
@@ -122,16 +130,17 @@ Accepted structure (do not collapse it back into a single-identity headline):
   (`site.coreStack`, 6 logos), Current focus ring (`site.focusRing`, exactly 8 items,
   tools and concepts, no email tile) and How I work (`site.howIWork`, 3 traits).
 - Navbar links are home-page anchors: `#about` (AboutBento), `#work` (wrapper around the
-  InstantBot spotlight + Success stories), `#experience`, `#stack` (StackMarquee),
+  AI product spotlights + Success stories), `#experience`, `#stack` (StackMarquee),
   `#contact` (CTA band). Each anchored element has `scroll-mt-20`. `/projects` and
   `/contact` still exist and are reached from the Work section and the CTA band.
-- Home order: Hero (pinned on large, tall viewports), About bento, InstantBot
-  spotlight (teaser: name, tagline, description, two product cards, mock chat, case-study
-  link; no outcome list or chips), Success stories, Experience (`#experience`), Stack
+- Home order: Hero (pinned on large, tall viewports), About bento, AI-powered products
+  (one `ProductSpotlight` per `site.aiProducts` entry, InstantBot then Siftmerit, sides
+  alternating; each a teaser: name, status badge, tagline, description, two capability
+  cards from `pillars`, coded mock, case-study link; no outcome list or chips), Success stories, Experience (`#experience`), Stack
   marquee, Education, CTA.
 - Success stories (`components/home/SuccessStories.tsx`, `site.stories`): five products in
-  fixed order (Aqari, Lebara, Mega Cloud, Zerodocs, Educative.io; InstantBot is the
-  spotlight above), each a 3200×2000 blueprint composite in `public/stories/<slug>.webp`
+  fixed order (Aqari, Lebara, Mega Cloud, Zerodocs, Educative.io; the AI products are
+  spotlighted above), each a 3200×2000 blueprint composite in `public/stories/<slug>.webp`
   beside a tagline, a two-sentence description, and ONE highlight result. No bullet
   lists or stack chips here: the full accomplishment bullets and technologies live in
   Experience, and the user asked for no duplication between the two. Raw screenshots live in `assets/story-sources/` (gitignored: they
@@ -143,8 +152,19 @@ Accepted structure (do not collapse it back into a single-identity headline):
   brand SVGs in `public/logos/tech/` (Simple Icons, AWS/Azure from Devicon); practices
   such as RAG or tool calling use Lucide icons. No Framer Motion or Tailwind pills
   (user's call). The old grouped Skills cards are gone.
-- Projects page groups: "AI-powered products" (featured InstantBot) then "Web
+- Projects page groups: "AI-powered products" (one featured card per `site.aiProducts`) then "Web
   platforms & tools" (Aqari first). `ProjectEntry.category` drives the grouping.
+- AI products (2026-11-28): InstantBot is ONE product, the knowledge assistant. Its
+  Document Scout feature was removed everywhere and replaced by Siftmerit, a separate
+  agentic AI hiring platform (Jul 2026 – Present, `status: "In active development"`).
+  Siftmerit copy is benefit-led product marketing ("Shortlists you can defend", "A
+  copilot that asks first") with current AI terms (agentic, human-in-the-loop,
+  LLM-as-a-judge, deterministic scoring); the owner asked for this voice. It describes planned
+  features in present tense under that status badge. It has no measured impact numbers:
+  do not invent figures. Screenshots live in `public/siftmerit/` (five walkthrough steps
+  plus `shortlist.webp` for the home spotlight), cropped with headless Chrome so the
+  account header (company name and email) and the browser URL bar are not shown; crop
+  new captures the same way. They show sample data. The stat tile stays "2 AI products".
 - Describe AI tenure honestly ("since 2026"); never claim it as the job title.
 
 ## Conventions
